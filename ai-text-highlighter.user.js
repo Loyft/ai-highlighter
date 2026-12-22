@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AI-text highlighter
 // @namespace    local.emdash-highlighter
-// @version      8.3.0
+// @version      8.4.0
 // @description  Highlights common signs of AI writing and shows a count and score for the page.
 // @match        *://*/*
 // @match        file:///*
@@ -504,12 +504,13 @@
     setTimeout(() => flash?.clear(), 2000);
   }
 
-  // Based on the score in the pill.
+  // Based on the score in the pill. A dash skips the two lowest verdicts.
   function verdict() {
     const score = found.reduce((sum, sign) => sum + POINTS[sign.group], 0);
-    if (score === 0) return 'Likely human made';
-    if (score <= 5) return 'A bit of AI help';
-    if (score <= 15) return 'Likely AI assisted';
+    const dashed = found.some((sign) => sign.id === 'emdash' || sign.id === 'endash');
+    if (!dashed && score <= 3) return 'Likely human made';
+    if (!dashed && score <= 5) return 'Likely AI assisted';
+    if (score <= 15) return 'A bit of AI help';
     if (score <= 30) return 'Thank you, Claude';
     return 'AI Slop = \u2705';
   }

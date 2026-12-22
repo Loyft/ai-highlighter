@@ -1,6 +1,6 @@
 # AI-text highlighter
 
-> *"If it's not written by humans, it's not worth being read by humans."*
+> *"If it's not worth being written by a human, it's not worth being read by a human."*
 
 A userscript for Firefox and LibreWolf that highlights writing habits common in AI-generated text, gives each page a score and keeps a "Hall of Slop" of the highest scorers. It works on English and German text.
 
@@ -60,11 +60,13 @@ The match list ends with a verdict based on the score.
 
 | Score | Verdict |
 |---|---|
-| 0 | Likely human made |
-| 1 to 5 | A bit of AI help |
-| 6 to 15 | Likely AI assisted |
+| 0 to 3 | Likely human made |
+| 4 to 5 | Likely AI assisted |
+| 6 to 15 | A bit of AI help |
 | 16 to 30 | Thank you, Claude |
 | 31 and up | AI Slop = ✅ |
+
+Em-dashes and spaced en-dashes are the exception: a page with either one gets at least "A bit of AI help", even with a low score.
 
 ![The list of matches with the verdict](screenshots/match-list.png)
 
