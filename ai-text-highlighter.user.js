@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AI-text highlighter
 // @namespace    local.emdash-highlighter
-// @version      8.4.0
+// @version      8.5.0
 // @description  Highlights common signs of AI writing and shows a count and score for the page.
 // @match        *://*/*
 // @match        file:///*
@@ -33,7 +33,7 @@
       ['triple', 'Three items in a sentence'],
       ['fragments', 'Three very short sentences in a row'],
       ['bullets3', 'Bulleted list with three entries'],
-      ['endings', 'Tacked-on endings']]],
+      ['endings', 'Trailing -ing endings']]],
     ['Low signs (1 point)', [
       ['petwords', 'Pet words'],
       ['filler', 'Filler phrases']]],
@@ -115,7 +115,10 @@
       "\\b(?:the (?:result|catch|best part|answer)|das ergebnis)\\? [^.!?]+[.!]",
     ]) },
     { id: 'endings', group: 'medium', patterns: toRegExps([
-      ", (?:highlighting|underscoring|emphasizing|showcasing|reflecting) ",
+      // A trailing participial clause: ", <verb>ing ..." running to the end
+      // of the sentence, e.g. "..., highlighting the importance of ...".
+      ", (?:highlighting|underscoring|emphasizing|showcasing|reflecting|illustrating|demonstrating|revealing|capturing|embodying|symbolizing|representing|exemplifying|encapsulating|conveying|evoking|suggesting|indicating|signaling)\\b[^,;.!?]+[.!?]",
+      ", (?:hervorhebend|widerspiegelnd|reflektierend|verdeutlichend|darstellend|symbolisierend|repr\\u00e4sentierend|illustrierend)\\b[^,;.!?]+[.!?]",
     ]) },
   ];
 

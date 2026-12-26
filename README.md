@@ -49,7 +49,7 @@ The pill reads `signs found | score`. It is green at 0, yellow from 1 to 5 and r
 | Strength | Points | Signs |
 |---|---|---|
 | Strong | 3 | Em-dashes, spaced en-dashes, "not X but Y", chatbot leftovers, stock openers, copy-paste traces, self-answered questions, emoji bullets, bold-label bullet points |
-| Medium | 2 | Three items in a sentence, three very short sentences in a row, bulleted lists with three entries, tacked-on endings |
+| Medium | 2 | Three items in a sentence, three very short sentences in a row, bulleted lists with three entries, trailing -ing endings |
 | Low | 1 | Pet words, filler phrases |
 
 Sentences with a dash also get a warning sign at each end. Pet words are marked more strongly inside their sentence. Highlights are stronger on dark pages.
