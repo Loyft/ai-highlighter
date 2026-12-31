@@ -424,13 +424,18 @@
     return url.href;
   }
 
+  // The site name of a URL, without the "www." prefix.
+  function hostname(url) {
+    return new URL(url).hostname.replace(/^www\./, '');
+  }
+
   // The five highest scores, one per website. Everything else is dropped.
   function topFive(scores) {
     const sites = new Set();
     return [...scores]
       .sort((a, b) => b.score - a.score)
       .filter((entry) => {
-        const site = new URL(entry.url).hostname;
+        const site = hostname(entry.url);
         return !sites.has(site) && sites.add(site);
       })
       .slice(0, 5);
@@ -606,6 +611,7 @@
     scores.forEach((entry, i) => {
       const champion = i === 0;
       const metal = METALS[i] ?? '#8d7bb5';
+      // Each row shows the site name and, on click, the full URL of the page.
       const row = element('a', 'all: initial; position: relative; display: flex; align-items: center; gap: 12px; ' +
         `cursor: pointer; margin: 0 4px 8px; padding: ${champion ? '16px 14px' : '10px 14px'}; border-radius: 10px; ` +
         `border: 1px solid ${champion ? GOLD : `${metal}55`}; ` +
@@ -614,8 +620,17 @@
       row.href = entry.url;
       row.target = '_blank';
       row.rel = 'noopener noreferrer';
+      row.title = entry.url;
+      let revealed = false;
       row.addEventListener('mouseenter', () => { row.style.transform = 'translateY(-2px)'; });
-      row.addEventListener('mouseleave', () => { row.style.transform = 'none'; });
+      row.addEventListener('mouseleave', () => {
+        row.style.transform = 'none';
+        if (!revealed) return;
+        revealed = false;
+        host.textContent = hostname(entry.url);
+        row.href = entry.url;
+        row.title = entry.url;
+      });
 
       const rank = element('span', `${SERIF} flex: none; width: 32px; height: 32px; border-radius: 50%; ` +
         `text-align: center; font-size: 15px; font-weight: 700; line-height: 32px; color: #24123f; ` +
@@ -623,8 +638,19 @@
         `box-shadow: 0 0 0 2px #24123f, 0 0 0 3px ${metal};`, ['I', 'II', 'III', 'IV', 'V'][i]);
 
       const middle = element('span', 'flex: 1; min-width: 0; overflow-wrap: anywhere;');
-      middle.append(element('span', `${SERIF} display: block; color: ${IVORY}; font-size: ${champion ? 17 : 14}px; ` +
-        'font-weight: 700;', new URL(entry.url).hostname.replace(/^www\./, '')));
+      const host = element('span', `${SERIF} display: block; color: ${IVORY}; font-size: ${champion ? 17 : 14}px; ` +
+        'font-weight: 700;', hostname(entry.url));
+      const hostStyle = host.style.cssText;
+      middle.append(host);
+      // First click reveals the full URL and stays on the page; the second opens it.
+      row.addEventListener('click', (event) => {
+        if (revealed) return;
+        event.preventDefault();
+        revealed = true;
+        host.textContent = entry.url;
+        host.style.cssText = `${hostStyle} font-size: 12px; font-weight: 400; color: ${GOLD};`;
+        row.title = 'Click again to open the page';
+      });
       const badge = BADGES.find(([limit]) => entry.score > limit);
       if (badge) {
         middle.append(element('span', `${SERIF} display: block; margin-top: 2px; color: ${GOLD}; font-size: 11px; ` +
