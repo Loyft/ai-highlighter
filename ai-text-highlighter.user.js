@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AI-text highlighter
 // @namespace    local.emdash-highlighter
-// @version      8.5.0
+// @version      8.6.0
 // @description  Highlights common signs of AI writing and shows a count and score for the page.
 // @match        *://*/*
 // @match        file:///*
